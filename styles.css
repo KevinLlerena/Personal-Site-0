@@ -1,0 +1,598 @@
+
+/* ========================================
+   1. GLOBAL STYLES & VARIABLES
+======================================== */
+
+:root {
+  --color-dark: rgba(15, 23, 42, 0.88);
+  --color-card: rgba(30, 41, 59, 0.85);
+  --color-light: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-text: #e2e8f0;
+  --color-accent: #38bdf8;
+  --color-blue: #0284c7;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-card-border: rgba(148, 163, 184, 0.2);
+  --background-pattern: radial-gradient(rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+  --background-size: 16px 16px;
+  --glass-background: rgba(248, 250, 252, 0.9);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+}
+
+#about,
+#projects,
+#certifications,
+#experience {
+  scroll-margin-top: 90px;
+}
+
+
+/* ========================================
+   2. BACKGROUND & NAVIGATION
+======================================== */
+
+/* Background Video */
+
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Navigation Bar */
+
+.navbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background-color: var(--color-dark);
+  background-image: var(--background-pattern);
+  background-size: var(--background-size);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo,
+.nav-links a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease;
+}
+
+.logo {
+  justify-self: start;
+}
+
+.logo:hover,
+.nav-links a:hover {
+  color: var(--color-accent);
+}
+
+.navbar nav {
+  justify-self: center;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+
+.social-links {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.social-links a {
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.social-links a:hover {
+  color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+
+/* ========================================
+   3. HERO / ABOUT SECTION
+======================================== */
+
+.hero-banner {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  text-align: left;
+  font-weight: normal;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+}
+
+.profile-column {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.photo-frame {
+  flex-shrink: 0;
+  width: 160px;
+  height: 160px;
+  padding: 6px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.name-tag {
+  background: var(--glass-background);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 10px 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.profile-name {
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+}
+
+.profile-title {
+  color: var(--color-blue);
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+/* About Bio Card */
+
+.bio-text {
+  position: relative;
+  background: var(--glass-background);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 22px 26px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+}
+
+/* Speech Bubble Tail */
+
+.bio-text::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -14px;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-right: 14px solid var(--glass-background);
+}
+
+.bio-text h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.5rem;
+  color: #0f172a;
+}
+
+.bio-text p {
+  margin: 0 0 12px 0;
+  line-height: 1.65;
+  font-size: 0.95rem;
+  color: #1e293b;
+}
+
+.bio-text p:last-child {
+  margin-bottom: 0;
+}
+
+.bio-text .bio-lead {
+  font-weight: 500;
+  font-size: 1.02rem;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+/* About Highlights */
+
+.bio-highlights {
+  margin: 12px 0 0 0;
+  padding-left: 20px;
+  color: #1e293b;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.bio-highlights li {
+  margin-bottom: 6px;
+}
+
+.bio-highlights li:last-child {
+  margin-bottom: 0;
+}
+
+.bio-highlights strong {
+  color: var(--color-blue);
+}
+
+
+/* ========================================
+   4. GRID & SHARED COMPONENTS
+======================================== */
+
+/* Main Grid */
+
+.custom-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 48px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 56px 48px;
+}
+
+/* Shared Box Styling */
+
+.box {
+  background-color: var(--color-dark);
+  background-image: var(--background-pattern);
+  background-size: var(--background-size);
+  border: 1px solid var(--color-border);
+  color: var(--color-light);
+  padding: 24px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+
+/* Grid Row Sizes */
+
+.full-row {
+  grid-column: span 6;
+  min-height: 120px;
+}
+
+.third-row {
+  grid-column: span 2;
+  min-height: 150px;
+}
+
+.half-square {
+  grid-column: span 3;
+  aspect-ratio: auto;
+  min-height: 450px;
+}
+
+/* Grid Hover Effects */
+
+.box.pop {
+  transform: scale(1.04) translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  border-color: rgba(56, 189, 248, 0.5);
+  z-index: 10;
+}
+
+
+/* ========================================
+   5. CERTIFICATIONS SECTION
+======================================== */
+
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  align-self: start;
+  min-height: auto;
+  text-align: left;
+  font-weight: normal;
+  padding: 24px;
+}
+
+.cert-card h3 {
+  margin: 0 0 16px 0;
+  font-size: 1.25rem;
+  color: var(--color-light);
+}
+
+.cert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cert-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-card-border);
+  padding: 14px 16px;
+  border-radius: 8px;
+}
+
+/* Certification Badge */
+
+.cert-icon {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  box-sizing: border-box;
+  background-color: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cert-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Certification Information */
+
+.cert-meta {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-accent);
+  margin-bottom: 6px;
+}
+
+.cert-info h4 {
+  margin: 0 0 2px 0;
+  font-size: 0.95rem;
+  color: var(--color-light);
+}
+
+.cert-desc {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.cert-info p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+
+/* ========================================
+   6. EXPERIENCE / RESUME SECTION
+======================================== */
+
+.resume-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  text-align: left;
+  font-weight: normal;
+  padding: 24px;
+}
+
+.resume-card h3 {
+  margin: 0 0 16px 0;
+  font-size: 1.25rem;
+  color: var(--color-light);
+}
+
+/* Job History Layout */
+
+.job-history-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.job-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-card-border);
+  padding: 14px 16px;
+  border-radius: 8px;
+}
+
+/* Company Logos */
+
+.company-left-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.company-left-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Job Details */
+
+.job-details strong {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  color: var(--color-light);
+}
+
+.job-details span {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--color-muted);
+  margin-bottom: 4px;
+}
+
+.job-details p {
+  margin: 4px 0 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+/* Individual Roles */
+
+.role-entry {
+  margin-top: 8px;
+}
+
+.role-title {
+  color: var(--color-accent);
+  font-size: 0.85rem;
+}
+
+/* Job Responsibilities */
+
+.job-bullets {
+  margin: 6px 0 0 0;
+  padding-left: 16px;
+  color: var(--color-text);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.job-bullets li {
+  margin-bottom: 5px;
+}
+
+.job-bullets li strong {
+  display: inline;
+  font-size: 0.78rem;
+  color: var(--color-accent);
+}
+
+
+/* ========================================
+   7. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+
+  /* Navigation */
+
+  .navbar {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
+  }
+
+  .logo,
+  .social-links {
+    justify-self: center;
+  }
+
+  /* Hero / About */
+
+  .hero-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: left;
+    gap: 22px;
+  }
+
+  .bio-text::before {
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 14px solid var(--glass-background);
+    border-top: none;
+  }
+
+  /* Grid */
+
+  .custom-grid {
+    gap: 24px;
+    padding: 24px 16px;
+  }
+
+  .full-row,
+  .third-row,
+  .half-square {
+    grid-column: span 6;
+  }
+}
